@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <title>MDN Games: Three.js demo</title>
+    <style>
+      html,
+      body,
+      canvas { 
+        margin: 0;
+        padding: 0;  
+        width: 100%;
+        height: 100%;
+        font-size: 0;
+      }
+    </style>
+  </head>
+  <body>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/three-js@79.0.0/three.min.js"></script>
+    <script>
+       
+      const WIDTH = window.innerWidth;
+      const HEIGHT = window.innerHeight;
+
+      // const WIDTH = 800; 
+      // const HEIGHT = 400;  
+
+      /* all our JavaScript code goes here */
+
+      /* First part */
+       const renderer = new THREE.WebGLRenderer({ antialias: true });
+       renderer.setSize(WIDTH, HEIGHT);
+       renderer.setClearColor(0xdddddd, 1);
+       document.body.appendChild(renderer.domElement);
+
+       const scene = new THREE.Scene(); 
+
+      /* Second part */
+       const camera = new THREE.PerspectiveCamera(70, WIDTH / HEIGHT);
+       camera.position.z = 50;
+       scene.add(camera);
+ 
+      /* Third part */ 
+      /* Let's define the geometry for a cube shape. */
+      /*
+        In this case, we define a simple cube that is 10 x 10 x 10 units. The geometry 
+        itself is not enough though, we also need a material that will be used for our shape.
+      */  
+
+    
+      const boxGeometry = new THREE.BoxGeometry(10, 10, 10);
+
+      /* A blue color that is used to paint our box. */      
+      const basicMaterial = new THREE.MeshBasicMaterial({ color: 0x0095dd });
+
+       /* This code takes a shape, and adds the specified material to every face. */ 
+      const cube = new THREE.Mesh(boxGeometry, basicMaterial);
+
+      /* We add the object "cube" in the scene. */
+      scene.add(cube);
+           
+      cube.rotation.set(0.4, 0.2, 0);   
+         
+      cube.position.x = -25;    
+
+      /* These lines will add a torus geometry; */
+      const torusGeometry = new THREE.TorusGeometry(7, 1, 6, 12);
+
+      /* La partie matérielle est celle qui enveloppe le composant géométrique. */
+      const phongMaterial = new THREE.MeshPhongMaterial({ color: 0xff9500 });
+      const torus = new THREE.Mesh(torusGeometry, phongMaterial);
+      torus.rotation.set(0.5, 0.5, 0);
+      /* We add the object "torus" in the scene. */
+      scene.add(torus);   
+       
+      /* Let's choose more fun predefined shapes. */
+      const dodecahedronGeometry = new THREE.DodecahedronGeometry(7);
+      const lambertMaterial = new THREE.MeshLambertMaterial({ color: 0xeaeff2 });
+      const dodecahedron = new THREE.Mesh(dodecahedronGeometry, lambertMaterial);
+      dodecahedron.position.x = 25;
+      /* We add the object "dodecahedron" in the scene. */
+      scene.add(dodecahedron);  
+               
+      /* PointLight, which works like a flashlight, shining a spotlight in a defined direction? */   
+      const light = new THREE.PointLight(0xffffff);
+      light.position.set(-10, 15, 50);  
+      /* We add the object "light" in the scene. */
+      scene.add(light);
+     
+
+      function render() {    
+        requestAnimationFrame(render); 
+ 
+        cube.rotation.x += 0.1; // The number "0.15" here corresponds to the speed of the rotation.
+        torus.rotation.x += 0.05; // The number "0.10" here corresponds to the speed of the rotation.
+        dodecahedron.rotation.x += 0.3; // The number "0.5" here corresponds to the speed of the rotation.
+        light.rotation.x += 0.05;  
+
+        cube.rotation.y += 0.15; // The number "0.15" here corresponds to the speed of the rotation.
+        torus.rotation.y += 0.0005; // The number "0.10" here corresponds to the speed of the rotation.
+        dodecahedron.rotation.y += 0.5; // The number "0.5" here corresponds to the speed of the rotation.
+        light.rotation.y += 0.05;   
+      
+        cube.rotation.z += 0.5; // The number "0.15" here corresponds to the speed of the rotation.
+        torus.rotation.z += 0.0002; // The number "0.10" here corresponds to the speed of the rotation.
+        dodecahedron.rotation.z += 0.9; // The number "0.5" here corresponds to the speed of the rotation.
+        light.rotation.z += 0.05;  
+      
+                
+        /* We display our scene. On appelle la fonction render() dans la fonction render()  
+        (dans elle-même). */
+        renderer.render(scene, camera);
+         
+      }
+      /* Cette ligne de code entraine une boucle infinie parce qu'on appelle la fonction render()
+        dans la fonction render(). */       
+      render(); 
+        
+    </script>      
+   
+  </body>
+   
+</html>

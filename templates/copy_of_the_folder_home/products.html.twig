@@ -1,0 +1,713 @@
+{% extends 'base.html.twig' %}
+  
+{% block title %}WELCOME TO THE RESTAURANT VAMO${% endblock %}
+    
+{% block body %}
+   
+    <div id="promo-balloons"></div>  
+    <style> 
+        body {   
+            font-family: Arial;
+            margin: 0;
+            background-color: #f5f5f5;
+            
+        }  
+        header {
+            background: #222;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .hero {
+            background: url('https://images.unsplash.com/photo-1521335629791-ce4aec67dd53') no-repeat center/cover;
+            height: 300px;
+        }
+        .container {
+            padding: 20px;
+        }
+
+        /* .products {
+            display: flex;   
+            gap: 20px;
+            flex-wrap: wrap;
+        } */
+
+        .products {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+  
+            }
+
+
+        /* .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            flex: 1 1 300px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+         
+        } */
+  
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            flex: 1 1 300px;
+
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+
+            transform-style: preserve-3d;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+ 
+
+
+        .card-3d {
+            transform: perspective(1000px) rotateY(10deg);
+            transition: transform 0.3s ease;
+        }
+
+        .card-3d:hover {
+            transform: perspective(1000px) rotateY(0deg) scale(1.05);
+        }
+     
+        .card img { 
+            width: 100%;
+            border-radius: 10px; 
+        }  
+
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+          
+        .social a {
+            margin: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        .shop_of_clothes {
+            height: 600px;
+            overflow: hidden;
+        }
+
+        .shop_of_clothes video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+                
+        .logo {
+            font-size:28px;
+            font-weight:bold;
+            color:#f5b400;
+         }
+
+         .navbar-nav .nav-link {
+            position: relative;
+            text-decoration: none;
+        } 
+
+        .navbar-nav .nav-link:hover {
+            text-decoration: underline; 
+            text-underline-offset: 8px; /* augmente la distance du trait */
+
+        } 
+
+        .btn {
+
+            display:inline-block;
+            background:#f5b400;
+            color:#000;
+            padding:12px 25px; 
+            border-radius:25px;
+            margin-top:15px;
+            text-decoration:none;
+  
+        }
+
+        .product-size-description {
+            font-size: 25px;
+            border-radius: 20px;
+            color: black;  
+            text-align: left;
+            padding: 10px 15px;
+            margin-top: 10px;
+            display: inline-block;
+            background: transparent;   
+
+        } 
+
+        .product-description:hover {
+            background: black;
+            color: white;
+            transition: 0.3s;
+        }
+         
+        .card img {
+            width: 300px;      /* fixed width */
+            height: 400px;     /* fixed height */
+            object-fit: cover; /* crop image to fill area */
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+        }  
+
+        .product-name-container {  
+            background-color: #f5b400; /* yellow */
+            color: black;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 10px;   
+            margin-bottom: 10px;
+            font-weight: bold;
+  
+            font-size: 1.1rem;      /* réduit la police */
+            text-align: center;     /* centre le texte */
+
+            /* 4 lines */ 
+            line-height: 1.4; // Quelle est l'unité ?
+            min-height: calc(1.4em * 4) // em correspond à quoi ?
+                   
+        }
+
+        .product-name-container h2 {
+            color: black;
+            margin: 0;     
+        }
+
+        .product-name {
+            color: black;
+            margin: 0;
+            text-align: left;
+        }  
+        
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 15px; 
+        }
+
+        .prices { 
+
+            font-size: 25px; /* Bigger text */
+            height: 20px  /* Quelle est l'origine de cette hauteur sur ma page ? */
+     
+        }      
+  
+        .product-footer .price {
+            margin: 0;
+            font-size: 22px;
+            font-weight: bold;  
+            color: black;
+        }
+     
+      /* 
+
+        #promo-balloons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 9999;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 40px;
+            height: 55px;
+            background: red;
+            border-radius: 50%;
+            animation: floatUp 10s linear infinite;
+            opacity: 0.8;
+        }
+
+        .balloon:after {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 40px;
+            background: #555;
+            left: 50%;
+            top: 55px;
+        }
+
+        @keyframes floatUp {  
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-120vh);
+            }
+        }
+        */  
+
+    </style>    
+   
+
+ 
+<header style="width:100%; margin:0; padding:0;"> 
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+        
+    <audio id="recentProductsMusic" loop>  
+        <source src="/Dua Lipa Levitating.mp3" type="audio/mpeg">
+    </audio> 
+      
+    <div class="logo" style="padding-bottom: 20px; padding-top: 20px; text-align:center;" id="logo_section">
+        WELCOME TO THE RESTAURANT VAMO$ 
+    </div>
+ 
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark shadow" id="navbar_section">
+         
+        <div class="container-fluid">  
+        <!-- Bouton mobile -->   
+            <button class="navbar-toggler"     
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarContent"
+                        aria-controls="navbarContent"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span> 
+            </button>  
+        
+            <!-- Contenu -->  
+            <div class="collapse navbar-collapse" id="navbarContent">
+
+                <!-- Menu centré --> 
+                <ul class="navbar-nav mx-auto text-center" style="text-align:center">
+                        <li class="nav-item mx-3">
+                            <a class="nav-link active fw-semibold" href="#drinks" style="color:white">
+                                Boissons  
+                            </a>
+                        </li>   
+    
+                        <li class="nav-item mx-3">
+                            <a class="nav-link fw-semibold" href="#coffees" style="color:white">
+                                Cafés     
+                            </a>
+                        </li>
+
+                        <li class="nav-item mx-3">
+                            <a class="nav-link fw-semibold" href="#teas" style="color:white">
+                                Thés 
+                            </a> 
+                        </li>  
+
+                        <li class="nav-item mx-3">
+                            <a class="nav-link fw-semibold" href="#entrees" style="color:white">
+                                Entrées   
+                            </a>  
+                        </li>
+ 
+                        <li class="nav-item mx-3">
+                            <a class="nav-link fw-semibold" href="#foods" style="color:white">
+                                Plats   
+                            </a>  
+                        </li>
+    
+                </ul>
+
+                <!-- Bouton à droite -->
+                <div class="d-flex">
+
+                    <a href="#" class="btn btn-warning fw-bold">
+                        🛒 Panier
+                    </a>
+
+                </div>     
+                     
+            </div>
+ 
+        </div>
+                   
+    </nav>
+      
+</header>  
+         
+  
+<div class="restaurant" style="padding-bottom: 20px;">     
+            
+        {# {% set categories = ['Boissons', 'Cafés', 'Thés', 'Entrées', 'Plats'] %} #}
+
+        {% for category in all_the_natures_of_products %}   
+ 
+            <section id="natures_and_products">   
+      
+                <h1>{{ category.description }}</h1>
+   
+                <div class="list_of_products">   
+  
+                    {% for product in category.products %}
+
+                            <div class="card">   
+
+                                <img src="{{ product.imagePath }}" alt="{{ product.name }}">
+
+                                <h2 class="product-name-container">
+                                    {{ product.name }}
+                                </h2> 
+
+                                <p>{{ product.price }} €</p>  
+
+                            </div>
+                    {% else %}
+
+                        <p>No products available in this category.</p>
+                   
+                    {% endfor %}
+
+                </div> 
+  
+            </section>
+
+        {% endfor %}
+
+</div>
+
+  
+<div class="container-fluid text-center" style="margin-top: 40px; margin-bottom: 20px;">
+    <h2 class="text-uppercase fw-bold" style="color: #222;">
+        LIST OF OUR COLLABORATORS
+    </h2>  
+    <div id="threejs-container" style="width: 100%; overflow: hidden; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);"></div>
+</div> 
+
+<script src="https://cdn.jsdelivr.net/npm/three-js@79.0.0/three.min.js"></script>
+
+<script>  
+  
+    /* ......................................................................................*/ 
+    /* Code permettant l'affichage de la scène d'objets 3D */ 
+
+      const WIDTH = window.innerWidth;
+      const HEIGHT = window.innerHeight;
+
+      // const WIDTH = 800; 
+      // const HEIGHT = 400;    
+
+     /* First part */
+       const renderer = new THREE.WebGLRenderer({ antialias: true });
+       renderer.setSize(WIDTH, HEIGHT);
+       renderer.setClearColor(0xdddddd, 1);
+       // document.body.appendChild(renderer.domElement);
+       // Ligne relative à l'ajout d'un titre au-dessus des objets 3D   
+       document.getElementById('threejs-container').appendChild(renderer.domElement); 
+
+       const scene = new THREE.Scene(); 
+
+      /* Second part */
+       const camera = new THREE.PerspectiveCamera(70, WIDTH / HEIGHT);
+       camera.position.z = 50;
+       scene.add(camera);
+
+        
+      /*************************************************************************************************/ 
+      /************************* Code initial ***********************/ 
+      /* Third part */ 
+      /* Let's define the geometry for a cube shape. */
+
+      /*
+        In this case, we define a simple cube that is 10 x 10 x 10 units. The geometry 
+        itself is not enough though, we also need a material that will be used for our shape.
+      */ 
+    //   const boxGeometry = new THREE.BoxGeometry(10, 10, 10);
+
+    //   /* A blue color that is used to paint our box. */      
+    //   const basicMaterial = new THREE.MeshBasicMaterial({ color: 0x0095dd });
+
+    //    /* This code takes a shape, and adds the specified material to every face. */ 
+    //   const cube = new THREE.Mesh(boxGeometry, basicMaterial);
+
+    //   /* We add the object "cube" in the scene. */
+    //   scene.add(cube);
+           
+    //   cube.rotation.set(0.4, 0.2, 0);   
+         
+    //   cube.position.x = -25;    
+
+    //   /* These lines will add a torus geometry; */
+    //   const torusGeometry = new THREE.TorusGeometry(7, 1, 6, 12);
+
+    //   /* La partie matérielle est celle qui enveloppe le composant géométrique. */
+    //   const phongMaterial = new THREE.MeshPhongMaterial({ color: 0xff9500 });
+    //   const torus = new THREE.Mesh(torusGeometry, phongMaterial);
+    //   torus.rotation.set(0.5, 0.5, 0);
+    //   /* We add the object "torus" in the scene. */
+    //   scene.add(torus);   
+       
+    //   /* Let's choose more fun predefined shapes. */
+    //   const dodecahedronGeometry = new THREE.DodecahedronGeometry(7);
+    //   const lambertMaterial = new THREE.MeshLambertMaterial({ color: 0xeaeff2 });
+    //   const dodecahedron = new THREE.Mesh(dodecahedronGeometry, lambertMaterial);
+    //   dodecahedron.position.x = 25;
+    //   /* We add the object "dodecahedron" in the scene. */
+    //   scene.add(dodecahedron);  
+               
+    //   /* PointLight, which works like a flashlight, shining a spotlight in a defined direction? */   
+    //   const light = new THREE.PointLight(0xffffff);
+    //   light.position.set(-10, 15, 50);  
+    //   /* We add the object "light" in the scene. */
+    //   scene.add(light);
+     
+     /*************************** Code for a test ***********************/
+
+     /* Third part */ 
+      
+      // Fonction utilitaire pour générer un autocollant texte en 2D pour les objets 3D principaux
+      function createTextTexture(text, bgColor) {
+          const canvas = document.createElement('canvas');
+          canvas.width = 512;
+          canvas.height = 512;
+          const ctx = canvas.getContext('2d');
+
+          // Remplissage du fond 
+          ctx.fillStyle = bgColor;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          // Configuration du texte
+          ctx.fillStyle = '#ffffff'; // Couleur du texte (Blanc)
+          // ctx.font = 'Bold 90px Arial'; // Police du texte
+          ctx.font = '700 90px Arial';        
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          
+          // Dessiner le texte au centre du canvas
+          ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+
+          // Convertir le canvas en texture Three.js
+          const texture = new THREE.Texture(canvas);
+          texture.needsUpdate = true; // Indispensable pour que Three.js charge les pixels
+          return texture;   
+      }
+
+      // Fonction utilitaire pour générer un autocollant texte en 2D pour l'objet 3D 
+      function createTextTextureForDodecahedron(text, bgColor) {
+          const canvas = document.createElement('canvas');
+          canvas.width = 512;
+          canvas.height = 512;
+          const ctx = canvas.getContext('2d');
+
+          // Remplissage du fond
+          ctx.fillStyle = bgColor;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          // Configuration du texte
+          ctx.fillStyle = '#ffffff'; // Couleur du texte (Blanc)
+          ctx.font = '700 40px Arial';          
+          ctx.textAlign = 'center';            
+          ctx.textBaseline = 'front';       
+           
+          // Dessiner le texte au centre du canvas 
+          ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+
+          // Convertir le canvas en texture Three.js
+          // const texture = new THREE.Texture(canvas);
+          const texture = new THREE.CanvasTexture(canvas);
+          texture.needsUpdate = true; // Indispensable pour que Three.js charge les pixels
+
+        // Repeat the texture   
+        //  texture.wrapS = THREE.RepeatWrapping;
+        // texture.wrapT = THREE.RepeatWrapping;
+ 
+        // Try different values   
+        // texture.repeat.set(3, 3);
+
+          texture.needsUpdate = true;
+  
+  
+        return texture; 
+
+      }
+  
+      // 1. LE CUBE : NIKE
+      const boxGeometry = new THREE.BoxGeometry(10, 10, 10);
+      const nikeTexture = createTextTexture('NIKE', '#0095dd'); // Fond bleu original
+      // On utilise MeshBasicMaterial ou MeshPhongMaterial pour voir la texture
+      const cubeMaterial = new THREE.MeshBasicMaterial({ map: nikeTexture });
+      const cube = new THREE.Mesh(boxGeometry, cubeMaterial);
+      cube.rotation.set(0.4, 0.2, 0);   
+      cube.position.x = -25;    
+      scene.add(cube); 
+
+
+      // 2. LE TORUS : LVMH
+     // const torusGeometry = new THREE.TorusGeometry(7, 2, 8, 24); // Épaissi légèrement pour mieux voir le texte
+     // const lvmhTexture = createTextTexture('LVMH', '#ff9500'); // Fond orange original
+
+    //   const torusMaterial = new THREE.MeshPhongMaterial({ map: lvmhTexture });
+    //   const torus = new THREE.Mesh(torusGeometry, torusMaterial);
+    //   torus.rotation.set(0.5, 0.5, 0);
+    //   scene.add(torus);   
+   
+    /********************************************/ 
+ 
+    // 2. NEW LINES OF CODES FOR THE COMPONENT "LE TORUS" : LVMH 
+    // A few software engineers can have these types of effets on their websites.  
+
+    /* We'll use this component because its effect is wonderful. Nevertheless, 
+       we'll also use the original version to display at least 3 components that contain the names 
+       of the partners of the company. */
+
+        const torusGeometry = new THREE.TorusGeometry(700, 2, 800, 2400);
+        const lvmhTexture = createTextTexture('LVMH', '#ff9500');
+    
+        // Move the text to the external side of the torus
+        // lvmhTexture.wr apS = THREE.RepeatWrapping; 
+        // lvmhTexture.repeat.x = -1; 
+        // lvmhTexture.offset.x = 1;
+
+        // Optional: rotate the texture if necessary
+        // lvmhTexture.center.set(0.5, 0.5);
+        // lvmhTexture.rotation = Math.PI;
+
+        const torusMaterial = new THREE.MeshPhongMaterial({
+            map: lvmhTexture
+        });
+
+        const torus = new THREE.Mesh(torusGeometry, torusMaterial);
+        torus.rotation.set(0.5, 0.5, 0);
+  
+        scene.add(torus);
+ 
+
+    /******************************************/
+       
+      // 3. LE DODECAHEDRE : ADIDAS
+      const dodecahedronGeometry = new THREE.DodecahedronGeometry(7);
+      // const adidasTexture = createTextTexture('ADIDAS', '#111111'); // Fond noir/sombre pour le style
+      const adidasTexture = createTextTextureForDodecahedron('ADIDAS', '#111111');
+      const dodecahedronMaterial = new THREE.MeshLambertMaterial({ map: adidasTexture });
+      const dodecahedron = new THREE.Mesh(dodecahedronGeometry, dodecahedronMaterial);
+      dodecahedron.position.x = 25;
+      scene.add(dodecahedron);     
+                
+      /* Lumière */   
+      const light = new THREE.PointLight(0xffffff);
+      light.position.set(-10, 15, 50);  
+      scene.add(light);
+ 
+ 
+     /*************************************************************************************************/ 
+   
+      // 4. LA SPHÈRE : CHANEL  
+    // const sphereGeometry = new THREE.SphereGeometry(7, 32, 32);
+
+    //    const chanelTexture = createTextTexture('CHANEL', '#000000');
+
+    //    const sphereMaterial = new THREE.MeshPhongMaterial({
+    //         map: chanelTexture
+    //    });
+
+    //    const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+
+    //    sphere.rotation.set(0.5, 0.5, 0);
+  
+    //    scene.add(sphere);
+ 
+   
+       function render() {    
+        requestAnimationFrame(render);   
+ 
+        cube.rotation.x += 0.001; // The number "0.001" here corresponds to the speed of the rotation.
+        torus.rotation.x += 0.004; // The number "0.004" here corresponds to the speed of the rotation.
+        // dodecahedron.rotation.x += 0.003; // The number "0.0003" here corresponds to the speed of the rotation.
+        // sphere.rotation.x += 0.08;
+        light.rotation.x += 0.02;       
+    
+        cube.rotation.y += 0.008; // The number "0.008" here corresponds to the speed of the rotation.
+        torus.rotation.y += 0.002; // The number "0.002" here corresponds to the speed of the rotation.
+        dodecahedron.rotation.y += 0.01; // The number "0.00006" here corresponds to the speed of the rotation.
+        // sphere.rotation.y += 0.1;
+        light.rotation.y += 0.004;        
+        
+        cube.rotation.z += 0.004; // The number "0.004" here corresponds to the speed of the rotation.
+        torus.rotation.z += 0.008; // The number "0.008" here corresponds to the speed of the rotation.
+      //  dodecahedron.rotation.z += 0.009; // The number "0.009" here corresponds to the speed of the rotation.
+       // sphere.rotation.z += 0.1;
+        light.rotation.z += 0.01;      
+         
+                   
+        /* We display our scene. On appelle la fonction render() dans la fonction render()  
+        (dans elle-même). */   
+        renderer.render(scene, camera);
+         
+      }
+      /* Cette ligne de code entraine une boucle infinie parce qu'on appelle la fonction render()
+        dans la fonction render(). */       
+      render(); 
+
+
+    /* Fin de la gestion de l'affichage de la scène d'objets 3D */ 
+    /* ......................................................................................*/ 
+
+
+
+    /* Code linked to the music that starts we're at the top of the page */ 
+    const section_1 = document.getElementById("logo_section");
+    const section_2 = document.getElementById("navbar_section"); 
+    const section_3 = document.getElementById("products_section");
+    const section_4 = document.getElementById("shop_of_clothes_section");
+    const section_5 = document.getElementById("produitsMixtes");
+    const section_6 = document.getElementById("contacts"); 
+
+  
+    const music = document.getElementById("recentProductsMusic");
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                music.play();   
+            } else {
+                music.pause();
+            }
+
+        });
+
+    }, {
+        threshold: 0.5
+    });
+ 
+      observer.observe(section_1);
+      observer.observe(section_2);
+      observer.observe(section_3);
+      observer.observe(section_4);
+      observer.observe(section_5); 
+      observer.observe(section_6);
+
+</script>
+
+    
+<footer id="contacts">
+    <p>Contactez-nous</p>  
+
+    <div class="social">
+        <a href="https://facebook.com" target="_blank">Facebook</a>
+        <a href="https://instagram.com" target="_blank">Instagram</a>
+        <a href="https://twitter.com" target="_blank">Twitter</a>
+    </div>
+
+    <p style="padding-top: 20px;">© 2026 THE RESTAURANT VAMO$ </p>
+</footer>   
+
+
+{% endblock %}
+  
