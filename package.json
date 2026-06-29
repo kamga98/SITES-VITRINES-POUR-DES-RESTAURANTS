@@ -1,0 +1,31 @@
+{
+  "name": "sites-web-vitrines-pour-marchands",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kamga98/SITE-VITRINE-POUR-UN-MARCHAND.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/kamga98/SITE-VITRINE-POUR-UN-MARCHAND/issues"
+  },
+  "homepage": "https://github.com/kamga98/SITE-VITRINE-POUR-UN-MARCHAND#readme",
+  "engines": {
+    "node": "v24.14.0",
+    "npm": "11.9.0"
+  },
+  "dependencies": {
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "three": "^0.185.0"
+  }
+}

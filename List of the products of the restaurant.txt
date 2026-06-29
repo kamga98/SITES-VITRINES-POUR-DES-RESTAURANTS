@@ -1,0 +1,83 @@
+
+
+Voici une classification classique des articles que l'on retrouve dans le menu d'un restaurant : 
+
+🍹 Boissons
+
+Eau
+Jus de fruits
+Sodas
+Cocktails  
+Bières
+Vins
+
+☕ Cafés
+Expresso
+Cappuccino
+Café latte
+Café américain
+Café glacé
+
+🍵 Thés et infusions
+
+Thé vert
+Thé noir
+Thé à la menthe
+Camomille
+Verveine
+
+🥐 Petit-déjeuner
+
+Croissant
+Pain au chocolat
+Toast
+Omelette
+Pancakes
+
+🥗 Entrées
+
+Salade César
+Salade grecque
+Soupe
+Bruschetta
+
+🍝 Plats principaux
+
+Pizzas
+Pâtes
+Burgers
+Grillades
+Poissons
+Poulet
+Riz
+Couscous
+
+🍟 Accompagnements
+
+Frites
+Riz
+Purée
+Légumes
+Salade
+
+🍰 Desserts
+
+Cheesecake
+Fondant au chocolat
+Tiramisu
+Glaces
+
+Salade de fruits
+
+🍦 Glaces
+Vanille
+Chocolat
+Fraise
+Pistache
+
+🍕 Snacks
+
+Sandwichs
+Tacos
+Wraps
+Hot-dogs
